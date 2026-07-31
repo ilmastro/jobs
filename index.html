@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="nl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactief concept voor een toegankelijke vacatureomgeving.">
+  <meta name="theme-color" content="#f1edd9">
+  <title>Vacaturewijzer — interactief concept</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ga naar de inhoud</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="site-brand" href="#top" aria-label="Vacaturewijzer, naar boven">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span>
+          <strong>Vacaturewijzer</strong>
+          <small>Interactief concept</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Hoofdnavigatie">
+        <a href="#vacatures">Vacatures</a>
+        <a href="#beroepen">Kansrijke beroepen</a>
+        <a href="#concept">Over dit concept</a>
+      </nav>
+
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Donkere modus inschakelen">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.8A8.2 8.2 0 1 1 11.2 3 6.4 6.4 0 0 0 21 12.8Z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Een vriendelijkere manier om vacatures te vinden
+          </span>
+          <h1>Vind werk dat bij <em>u</em> past.</h1>
+          <p>
+            Doorzoek vacatures, vergelijk mogelijkheden en ontdek kansrijke beroepen
+            in uw regio — zonder eerst door losse mappen en PDF-bestanden te hoeven zoeken.
+          </p>
+
+          <form class="hero-search" id="search-form" role="search">
+            <label class="sr-only" for="search-input">Zoek vacatures</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.4-3.4"></path>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Zoek op functie, plaats, organisatie of trefwoord…"
+            >
+            <button type="submit">Zoeken</button>
+          </form>
+
+          <div class="popular-searches" aria-label="Populaire zoekopdrachten">
+            <span>Populair:</span>
+            <button type="button" data-search="ICT">ICT</button>
+            <button type="button" data-search="Zorg">Zorg</button>
+            <button type="button" data-search="Zutphen">Zutphen</button>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Voordelen van de vacaturewijzer">
+          <div class="panel-accent" aria-hidden="true"></div>
+          <p class="panel-kicker">Van bestand naar inzicht</p>
+          <h2>Alle belangrijke informatie direct zichtbaar.</h2>
+
+          <div class="benefit-list">
+            <div class="benefit">
+              <span class="benefit-icon magenta" aria-hidden="true">01</span>
+              <div>
+                <strong>Snel vergelijken</strong>
+                <small>Functie, regio, uren en niveau in één oogopslag.</small>
+              </div>
+            </div>
+            <div class="benefit">
+              <span class="benefit-icon blue" aria-hidden="true">02</span>
+              <div>
+                <strong>Gericht zoeken</strong>
+                <small>Filter alleen de informatie die voor u relevant is.</small>
+              </div>
+            </div>
+            <div class="benefit">
+              <span class="benefit-icon green" aria-hidden="true">03</span>
+              <div>
+                <strong>Bron blijft beschikbaar</strong>
+                <small>Open het oorspronkelijke document wanneer nodig.</small>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section jobs-section" id="vacatures">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">Vacatures</span>
+            <h2>Bekijk actuele mogelijkheden</h2>
+            <p>Verfijn de resultaten zonder steeds nieuwe bestanden te openen.</p>
+          </div>
+          <a class="text-link" href="#beroepen">
+            Bekijk kansrijke beroepen
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="filter-panel" aria-label="Vacatures filteren">
+          <div class="filter-field">
+            <label for="region-filter">Regio</label>
+            <select id="region-filter">
+              <option value="">Alle regio’s</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="category-filter">Vakgebied</label>
+            <select id="category-filter">
+              <option value="">Alle vakgebieden</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="hours-filter">Uren</label>
+            <select id="hours-filter">
+              <option value="">Alle urenomvangen</option>
+              <option value="tot-24">Tot 24 uur</option>
+              <option value="24-32">24–32 uur</option>
+              <option value="32-plus">32 uur of meer</option>
+            </select>
+          </div>
+
+          <button class="clear-filters" id="clear-filters" type="button" hidden>
+            Wis filters
+          </button>
+        </div>
+
+        <div class="results-toolbar">
+          <p id="results-count" aria-live="polite">Vacatures laden…</p>
+
+          <div class="toolbar-actions">
+            <label class="sort-control" for="sort-select">
+              <span>Sorteren</span>
+              <select id="sort-select">
+                <option value="newest">Nieuwste eerst</option>
+                <option value="closing">Sluitingsdatum</option>
+                <option value="title">Titel A–Z</option>
+              </select>
+            </label>
+
+            <div class="view-toggle" role="group" aria-label="Weergave kiezen">
+              <button type="button" class="active" data-view="grid" aria-label="Rasterweergave" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+              </button>
+              <button type="button" data-view="list" aria-label="Lijstweergave" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 6h13M8 12h13M8 18h13"></path>
+                  <circle cx="3.5" cy="6" r=".8"></circle>
+                  <circle cx="3.5" cy="12" r=".8"></circle>
+                  <circle cx="3.5" cy="18" r=".8"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="jobs-grid" id="jobs-grid" aria-live="polite"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">⌕</div>
+          <h3>Geen vacatures gevonden</h3>
+          <p>Probeer een andere zoekterm of verwijder één of meer filters.</p>
+          <button type="button" class="button secondary" id="empty-reset">Alle filters wissen</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reports-section" id="beroepen">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <span class="section-label green-label">Kansrijke beroepen</span>
+            <h2>Ontdek waar de kansen liggen</h2>
+            <p>Regionale arbeidsmarktinformatie, overzichtelijk geordend.</p>
+          </div>
+        </div>
+
+        <div class="reports-grid" id="reports-grid"></div>
+      </div>
+    </section>
+
+    <section class="section concept-section" id="concept">
+      <div class="shell concept-grid">
+        <div>
+          <span class="section-label">Over dit concept</span>
+          <h2>Dezelfde informatie, maar georganiseerd rond de bezoeker.</h2>
+        </div>
+
+        <div class="concept-copy">
+          <p>
+            Dit prototype laat zien hoe een bestaande verzameling vacaturedocumenten
+            toegankelijker kan worden gemaakt met gewone HTML, CSS en JavaScript.
+          </p>
+          <p>
+            De bronbestanden blijven behouden. De website voegt vooral structuur toe:
+            zoeken, filteren, vergelijken, delen en mobiel gebruik.
+          </p>
+          <div class="tech-pills" aria-label="Gebruikte technieken">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>GitHub Pages</span>
+            <span>Geen framework</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <strong>Vacaturewijzer</strong>
+        <p>Een zelfstandig interactief concept.</p>
+      </div>
+      <p class="disclaimer">
+        Dit is een demonstratie en geen officiële publicatie van Twomorrow.
+        Vacatures en documenten in deze versie zijn voorbeeldgegevens.
+      </p>
+    </div>
+  </footer>
+
+  <dialog class="job-dialog" id="job-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Venster sluiten">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+
+      <div class="dialog-content" id="dialog-content"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-message">
+      Schakel JavaScript in om vacatures te zoeken en te filteren.
+    </div>
+  </noscript>
+</body>
+</html>
